@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+<style>
+    .table-container {
+        max-width: 900px;
+        margin: 2em auto;
+        border-collapse: collapse;
+        width: 95%;
+        font-family: Arial, sans-serif;
+    }
+
+    .table-container th, .table-container td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+    }
+
+    .table-container th {
+        background-color: #f2f2f2;
+    }
+
+    .table-container tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .table-title {
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 1em;
+    }
+
+    .no-data {
+        text-align: center;
+        font-style: italic;
+        color: #888;
+    }
+
+    .action-btn {
+        margin: 0 5px;
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+</style>
+
+<div class="table-wrapper">
+    <div class="table-title">{{ title }}</div>
+    <table class="table-container">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Publication Date</th>
+                <th>Enabled</th>
+                <th>Author</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+                <tr>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.publicationDate ? book.publicationDate|date('Y-m-d') : '' }}</td>
+                    <td>{{ book.enabled ? 'Yes' : 'No' }}</td>
+                    <td>{{ book.author.username }}</td>
+                    <td style="text-align: center;">
+                        <button class="action-btn" onclick="location.href='{{ path('app_book_edit', {'id': book.id}) }}'">Edit</button>
+                        <button class="action-btn" onclick="location.href='{{ path('app_book_delete', {'id': book.id}) }}'">Delete</button>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="no-data">No books found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

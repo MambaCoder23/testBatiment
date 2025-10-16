@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Batiment Details{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>Batiment Details</h1>
+    <div>
+    {% if batiment %}
+        <div>
+        <p><b>nom : </b> {{ batiment.nom }} </p>
+        <p><b>nombre etages : </b> {{ batiment.nbEtage }} </p>
+        <p><b>Date de construction : </b> {{ batiment.dateConstruction | date("d-m-Y") }} </p>
+        <p><b>Disponible : </b> {{ batiment.disponible }} </p>
+        </div><hr>
+    {% else %}
+        <p>No Book Found !</p>
+    {% endif %}
+    </div>
+    <a href="{{ path('app_batiment_list') }}">Return To List</a>
+</div>
+{% endblock %}

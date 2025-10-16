@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Batiments List{% endblock %}
+
+{% block body %}
+<style>
+</style>
+
+<div>
+    <h1>Batiments List</h1>
+    <a href="{{ path('app_batiment_create') }}">Create Batiment</a>
+    <div>
+    {% for batiment in batiments %}
+        <div>
+        <p><b>name : </b> {{ batiment.nom }} </p>
+        <p><b>disponible : </b> {{ batiment.disponible }} </p>
+        <a  href="{{ path('app_batiment_details', { id :  batiment.id })}}">Details</a>
+        <a  href="{{ path('app_batiment_update', { id : batiment.id })}}">Update</a>
+        <a  href="{{ path('app_batiment_delete', { id : batiment.id })}}">Delete</a>
+
+        </div><hr>
+    {% endfor %}
+    </div>
+</div>
+{% endblock %}
